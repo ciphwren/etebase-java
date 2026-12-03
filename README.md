@@ -35,8 +35,8 @@ try {
   each carrying the message from Rust. Rust panics surface as `InternalException`.
 - `Collection.markDeleted()` / `Item.markDeleted()` create encrypted sync tombstones; upload
   the object afterwards.
-- Native memory is released by a `Cleaner` when an object becomes unreachable (on Android
-  `SystemCleaner` from API 34, JNA's cleaner below). Objects are `AutoCloseable`; `close()`
+- Native memory is released by a `Cleaner` when an object becomes unreachable (JNA's cleaner
+  on Android, `java.lang.ref.Cleaner` on the JVM). Objects are `AutoCloseable`; `close()`
   releases them immediately. Do not use an object after closing it.
 - Objects may be used from any thread. Calls on the same object run one after another,
   including network calls, so do not share one `Item` between a long upload and the UI.
@@ -49,7 +49,7 @@ try {
 
 - JDK 25 and the included Gradle 9.8.2 wrapper; Java 17 bytecode, Kotlin 2.4.21.
 - Rust/rustup; `rust-toolchain.toml` selects the toolchain. Cargo dependencies,
-  including the maintained etebase-rs revision and UniFFI 0.32.2, are locked.
+  including the maintained etebase-rs revision and UniFFI 0.33.0, are locked.
 - A native C compiler and build tools (`build-essential`, `pkg-config` on Ubuntu).
 - For Android: SDK Platform 37.0, Build Tools 37.0.0, NDK 30.0.16248370, and
   `ANDROID_HOME`. Android builds require Linux or macOS host NDK tools.
