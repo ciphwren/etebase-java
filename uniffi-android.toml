@@ -1,4 +1,7 @@
-# Global uniffi-bindgen config for the Android library (client): Android cleaner selection
-# (SystemCleaner on API 34+, JNA's cleaner below) and androidx annotations.
+# Global uniffi-bindgen config for the Android library (client): androidx annotations, and code
+# that runs on the library's minSdk 23. UniFFI 0.33's default bindings call
+# Reference.reachabilityFence (API 28+), which lint rejects; java_8_compatible uses a volatile
+# write and JNA's cleaner instead. Drop it if minSdk reaches 28.
 [crates.etebase_uniffi.bindings.kotlin]
 android = true
+java_8_compatible = true

@@ -15,7 +15,7 @@ name = "etebase_uniffi"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
-uniffi = "0.32.2"
+uniffi = "0.33.0"
 etebase = { git = "https://github.com/nikossvnk/etebase-rs", rev = "1c775db4708d18b200d288cf268be07476678531", default-features = false }
 
 [workspace]

@@ -1,8 +1,8 @@
 # Changelog
 
 ## Version 3.0.0
-Breaking: the bindings are rewritten with Mozilla UniFFI 0.32 and are now Kotlin over JNA. Migrate all callers.
-* Native memory is released by a `Cleaner` (Android: `SystemCleaner` on API 34+, JNA's cleaner below) instead of `finalize()`; objects are `AutoCloseable`. The manual `delete()` handle release is replaced by `close()`.
+Breaking: the bindings are rewritten with Mozilla UniFFI 0.33 and are now Kotlin over JNA. Migrate all callers.
+* Native memory is released by a `Cleaner` (Android: JNA's cleaner, as the library supports API 23; JVM: `java.lang.ref.Cleaner`) instead of `finalize()`; objects are `AutoCloseable`. The manual `delete()` handle release is replaced by `close()`.
 * Native library renamed to `libetebase_uniffi`; the JVM JAR stores it as a JNA resource (`<os>-<arch>/`). JNA 5.19.1 is a new runtime dependency (`net.java.dev.jna:jna:5.19.1@aar` on Android). The `NativeLoader`s and `com.etebase.client.native.path` are gone; use `uniffi.component.etebase_uniffi.libraryOverride`.
 * Errors: `EtebaseException` is a sealed class with one subclass per Etebase error (`EtebaseException.Unauthorized`, `.Conflict`, `.Connection`, …, and `.ProgrammingException`, `.TemporaryServerException`, `.ServerException`); `com.etebase.client.exceptions.*` is removed. Rust panics surface as `InternalException` instead of aborting.
 * There is no default server: `Client.getDefaultServerUrl()` is removed and the server URL of `Client(serverUrl, httpClient)`/`createClient` is required (non-null).
