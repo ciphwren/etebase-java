@@ -4,7 +4,7 @@ Rust-backed Kotlin bindings for Etebase end-to-end encrypted synchronization, ge
 with [UniFFI](https://mozilla.github.io/uniffi-rs/) and loaded through
 [JNA](https://github.com/java-native-access/jna). This maintained fork builds the Android
 AAR (`client`) and desktop JVM JAR (`client-jvm`) from source; it does not claim that its
-version is published to Maven Central. Protocol and library documentation: [etebase-rs](https://github.com/nikossvnk/etebase-rs).
+version is published to Maven Central. Protocol and library documentation: [etebase-rs](https://github.com/ciphwren/etebase-rs).
 
 ## Usage
 
@@ -98,7 +98,7 @@ or repeated items in batches. With a disposable signup-enabled server they also 
 end-to-end tests through OkHttp:
 
 ```sh
-podman run --rm -p 127.0.0.1:3735:3735 ghcr.io/nikossvnk/ciphwren-server/test-server:latest
+podman run --rm -p 127.0.0.1:3735:3735 ghcr.io/ciphwren/ciphwren-server/test-server:latest
 ./gradlew -PjvmOnly :client-jvm:test -PetebaseServerUrl=http://127.0.0.1:3735
 ```
 

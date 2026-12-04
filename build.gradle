@@ -6,6 +6,6 @@ plugins {
 }
 
 allprojects {
-    group = 'com.etebase'
+    group = 'com.ciphwren'
     version = '3.0.0'
 }

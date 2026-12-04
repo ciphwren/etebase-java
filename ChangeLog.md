@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+* Maven coordinates renamed to `com.ciphwren:etebase` (Android) and `com.ciphwren:etebase-jvm` (JVM); the Kotlin package stays `com.etebase.client`. Moved to github.com/ciphwren; built on `ciphwren-etebase` (etebase-rs) from the org.
+
 ## Version 3.0.0
 Breaking: the bindings are rewritten with Mozilla UniFFI 0.33 and are now Kotlin over JNA. Migrate all callers.
 * Native memory is released by a `Cleaner` (Android: JNA's cleaner, as the library supports API 23; JVM: `java.lang.ref.Cleaner`) instead of `finalize()`; objects are `AutoCloseable`. The manual `delete()` handle release is replaced by `close()`.

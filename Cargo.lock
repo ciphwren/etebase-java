@@ -203,6 +203,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
+name = "ciphwren-etebase"
+version = "0.6.1"
+source = "git+https://github.com/ciphwren/etebase-rs?rev=d9e9072a2104b66cbf198579fa00002d9ccc285d#d9e9072a2104b66cbf198579fa00002d9ccc285d"
+dependencies = [
+ "libsodium-rs",
+ "remove_dir_all",
+ "rle-decode-fast",
+ "rmp-serde",
+ "serde",
+ "serde_bytes",
+ "serde_repr",
+ "url",
+]
+
+[[package]]
 name = "clap"
 version = "4.6.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -320,25 +335,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "etebase"
-version = "0.6.1"
-source = "git+https://github.com/nikossvnk/etebase-rs?rev=1c775db4708d18b200d288cf268be07476678531#1c775db4708d18b200d288cf268be07476678531"
-dependencies = [
- "libsodium-rs",
- "remove_dir_all",
- "rle-decode-fast",
- "rmp-serde",
- "serde",
- "serde_bytes",
- "serde_repr",
- "url",
-]
-
-[[package]]
 name = "etebase-uniffi"
 version = "3.0.0"
 dependencies = [
- "etebase",
+ "ciphwren-etebase",
  "uniffi",
 ]
 

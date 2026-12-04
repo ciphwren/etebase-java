@@ -99,6 +99,6 @@ dependencies {
 }
 publishing {
     publications {
-        release(MavenPublication) { from components.java; artifactId = 'client-jvm' }
+        release(MavenPublication) { from components.java; artifactId = 'etebase-jvm' }
     }
 }
