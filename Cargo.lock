@@ -339,6 +339,7 @@ name = "etebase-uniffi"
 version = "3.0.0"
 dependencies = [
  "ciphwren-etebase",
+ "libsodium-rs",
  "uniffi",
 ]
 

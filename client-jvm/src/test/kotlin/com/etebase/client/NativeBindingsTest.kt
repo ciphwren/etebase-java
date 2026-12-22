@@ -86,6 +86,32 @@ class NativeBindingsTest {
     }
 
     @Test
+    fun fingerprintWordsMatchTheDocumentedVectors() {
+        val vectors = mapOf(
+            "CXNdzeU6FgHz9ei64wJbKDhHc0fkoJ1p_c8zGuFeuGA" to "enamel pleading ouch pounce modulator deplored",
+            "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" to "overwrite handset richly demanding uncaring girdle",
+            "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE" to "achiness quizzical unpainted crept immodest humming",
+        )
+        for ((key, words) in vectors) {
+            assertEquals(words.split(" "), fingerprintWords(fromBase64(key)))
+        }
+    }
+
+    @Test
+    fun fingerprintWordsAreDeterministicListWords() {
+        val wordlist = File(System.getProperty("etebase.wordlist")).readLines().toSet()
+        assertEquals(7776, wordlist.size)
+        repeat(20) {
+            val key = randomBytes(32u)
+            val words = fingerprintWords(key)
+            assertEquals(6, words.size)
+            assertTrue(words.toString(), wordlist.containsAll(words))
+            assertEquals(words, fingerprintWords(key.copyOf()))
+            assertNotEquals(words, fingerprintWords(randomBytes(32u)))
+        }
+    }
+
+    @Test
     fun invalidServerUrlsMapToUrlParse() {
         val http = FakeHttpClient()
         val scheme = assertThrows(EtebaseException.UrlParse::class.java) { Client("ftp://example.com", http) }
