@@ -40,7 +40,9 @@ tools="$ndk/toolchains/llvm/prebuilt/$host/bin"
 [[ -x "$tools/clang" ]] || { echo 'Install ndk;30.0.16248370 with sdkmanager' >&2; exit 1; }
 # Panic messages embed source paths; map the machine-specific ones to fixed names so the
 # libraries are the same wherever they are built (needed for reproducible F-Droid builds).
-cargo_home=$(cd -- "${CARGO_HOME:-$HOME/.cargo}" && pwd -P)
+cargo_home=${CARGO_HOME:-$HOME/.cargo}
+mkdir -p -- "$cargo_home"
+cargo_home=$(cd -- "$cargo_home" && pwd -P)
 remap="--remap-path-prefix=$cargo_home=/cargo --remap-path-prefix=$(pwd -P)=/etebase-java"
 selected=${2:-all}
 case "$selected" in all|armeabi-v7a|arm64-v8a|x86|x86_64) ;; *) echo "Unknown Android ABI: $selected" >&2; exit 2 ;; esac
