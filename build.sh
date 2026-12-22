@@ -38,6 +38,12 @@ case "$(uname -s)" in
 esac
 tools="$ndk/toolchains/llvm/prebuilt/$host/bin"
 [[ -x "$tools/clang" ]] || { echo 'Install ndk;30.0.16248370 with sdkmanager' >&2; exit 1; }
+# Panic messages embed source paths; map the machine-specific ones to fixed names so the
+# libraries are the same wherever they are built (needed for reproducible F-Droid builds).
+cargo_home=${CARGO_HOME:-$HOME/.cargo}
+mkdir -p -- "$cargo_home"
+cargo_home=$(cd -- "$cargo_home" && pwd -P)
+remap="--remap-path-prefix=$cargo_home=/cargo --remap-path-prefix=$(pwd -P)=/etebase-java"
 selected=${2:-all}
 case "$selected" in all|armeabi-v7a|arm64-v8a|x86|x86_64) ;; *) echo "Unknown Android ABI: $selected" >&2; exit 2 ;; esac
 for spec in 'armeabi-v7a armv7-linux-androideabi armv7a-linux-androideabi' 'arm64-v8a aarch64-linux-android aarch64-linux-android' 'x86 i686-linux-android i686-linux-android' 'x86_64 x86_64-linux-android x86_64-linux-android'; do
@@ -49,7 +55,7 @@ for spec in 'armeabi-v7a armv7-linux-androideabi armv7a-linux-androideabi' 'arm6
     env "CC_$target_env=$tools/${compiler}23-clang" \
         "AR_$target_env=$tools/llvm-ar" \
         "CARGO_TARGET_${target_upper}_LINKER=$tools/${compiler}23-clang" \
-        "CARGO_TARGET_${target_upper}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384" \
+        "CARGO_TARGET_${target_upper}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384 $remap" \
         cargo build --locked --release --target "$target" -p etebase-uniffi
     library="target/$target/release/libetebase_uniffi.so"
     # Reject native binaries that cannot load on Android devices with 16 KB pages.
