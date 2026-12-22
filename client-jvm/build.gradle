@@ -91,6 +91,9 @@ tasks.withType(Test).configureEach {
         systemProperty 'etebase.serverUrl', serverUrl.get()
     }
     systemProperty 'etebase.bindingsDir', bindingsDir.get().asFile.absolutePath
+    final wordlist = rootProject.file('src/eff_large_wordlist.txt')
+    inputs.file(wordlist)
+    systemProperty 'etebase.wordlist', wordlist.absolutePath
 }
 dependencies {
     implementation 'net.java.dev.jna:jna:5.19.1'

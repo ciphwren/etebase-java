@@ -45,6 +45,31 @@ try {
 - Account sessions (`Account.save`) and `FileSystemCache` directories written by 2.x remain
   readable.
 
+## Fingerprint words
+
+`prettyFingerprint(publicKey)` gives a key's fingerprint as 60 digits;
+`fingerprintWords(publicKey)` gives it as six lower-case words to read aloud. Other clients
+showing the words must derive them the same way:
+
+1. Hash the public key with libsodium `crypto_generichash` (BLAKE2b, 32-byte digest, no key),
+   the same hash `prettyFingerprint` uses.
+2. Read the first 78 bits of the digest as six 13-bit big-endian numbers (word 1 from bits
+   0–12 of byte 0 onwards, word 6 from bits 65–77).
+3. Word *i* is entry `number mod 7776` (0-based) of the
+   [EFF large wordlist](https://www.eff.org/dice), in the list's order.
+
+Test vectors (keys in URL-safe base64 without padding):
+
+|Public key|Words|
+|---|---|
+|`CXNdzeU6FgHz9ei64wJbKDhHc0fkoJ1p_c8zGuFeuGA`|enamel pleading ouch pounce modulator deplored|
+|`AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA` (32 zero bytes)|overwrite handset richly demanding uncaring girdle|
+|`AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE` (32 × `0x01`; first number 7809 wraps to 33)|achiness quizzical unpainted crept immodest humming|
+
+The wordlist (`src/eff_large_wordlist.txt`, words only) is © Electronic Frontier Foundation,
+licensed under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/); apps that
+show the words should credit it.
+
 ## Requirements
 
 - JDK 25 and the included Gradle 9.8.2 wrapper; Java 17 bytecode, Kotlin 2.4.21.

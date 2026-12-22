@@ -16,6 +16,7 @@ crate-type = ["cdylib", "lib"]
 
 [dependencies]
 uniffi = "0.33.0"
+libsodium-rs = "0.3.0"
 etebase = { package = "ciphwren-etebase", git = "https://github.com/ciphwren/etebase-rs", rev = "d9e9072a2104b66cbf198579fa00002d9ccc285d", default-features = false }
 
 [workspace]

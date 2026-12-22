@@ -10,6 +10,7 @@ mod account;
 mod client;
 mod collection;
 mod error;
+mod fingerprint_words;
 mod fs_cache;
 mod item;
 mod types;
@@ -21,6 +22,7 @@ pub use collection::{
     SignedInvitation,
 };
 pub use error::EtebaseError;
+pub use fingerprint_words::fingerprint_words;
 pub use fs_cache::FileSystemCache;
 pub use item::{Item, ItemManager};
 pub use types::{
