@@ -3,7 +3,7 @@ name: Retry jobs that got no machine
 # GitHub's hosted Macs are short (since November 2026): a macOS job can wait 15 minutes, get no machine and be
 # cancelled without running a step ("The job was not acquired by Runner of type hosted"). This re-runs such a
 # run's failed jobs (and the jobs after them) until they get a machine, up to 3 times. Runs
-# that also failed for another reason, or that a newer run of the same workflow, branch and event replaced, are left
+# that also failed for another reason, or that a newer run of the same workflow and branch replaced, are left
 # alone.
 
 on:
@@ -64,10 +64,15 @@ jobs:
               echo "$jobs"
               exit 0
             fi
-            # A re-run joins the workflow's concurrency group, and could cancel a newer run of the same branch and event
-            newest=$(gh api "repos/$REPO/actions/workflows/$workflow/runs?branch=$branch&event=$event&per_page=1" --jq '.workflow_runs[0].id')
+            # A re-run joins the workflow's concurrency group (per ref), and could cancel a newer run in it. Pull
+            # request runs have a ref of their own; push, schedule and workflow_dispatch runs share the branch's.
+            if [ "$event" = pull_request ]; then
+              newest=$(gh api "repos/$REPO/actions/workflows/$workflow/runs?branch=$branch&event=pull_request&per_page=1" --jq '.workflow_runs[0].id')
+            else
+              newest=$(gh api "repos/$REPO/actions/workflows/$workflow/runs?branch=$branch&per_page=30" --jq '[.workflow_runs[] | select(.event != "pull_request")][0].id')
+            fi
             if [ "$newest" != "$RUN" ]; then
-              echo "A newer run ($newest) of this workflow, branch and event replaced this one, so it isn't re-run."
+              echo "A newer run ($newest) of this workflow and branch replaced this one, so it isn't re-run."
               exit 0
             fi
             echo "Re-run $retry of $(grep -c '^missed' <<<"$jobs") job(s) that got no machine"
