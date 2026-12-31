@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+* Require Android 8.0 (API 26) or newer.
 * New `fingerprintWords(publicKey)`: a key's fingerprint as six words of the EFF large wordlist (CC BY 3.0 US), derivation and test vectors in the README.
 * Maven coordinates renamed to `com.ciphwren:etebase` (Android) and `com.ciphwren:etebase-jvm` (JVM); the Kotlin package stays `com.etebase.client`. Moved to github.com/ciphwren; built on `ciphwren-etebase` (etebase-rs) from the org.
 

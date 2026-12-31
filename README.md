@@ -99,7 +99,7 @@ Gradle builds the native library (`libetebase_uniffi`) automatically, then the
 `generateUniffiBindings` task runs the workspace's `uniffi-bindgen` on that library to
 generate the Kotlin sources (`android = true` for `client` via `uniffi-android.toml`, the
 desktop defaults in `uniffi.toml` for `client-jvm`). Generated bindings and binaries live
-under each module's `build/generated/`; do not commit them. Android libraries target API 23
+under each module's `build/generated/`; do not commit them. Android libraries target API 26
 and use 16 KB ELF segment alignment, verified by `llvm-readelf` before packaging.
 
 The JVM JAR contains the native library for the current host as a JNA resource
